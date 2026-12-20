@@ -41,7 +41,17 @@ def monomer_properties(mono: Monomer) -> Dict:
     Co = C[:, occ]
     Cv = C[:, ~occ][:, :X.shape[2]]
     T = np.sqrt(2) * Co @ X[0] @ Cv.T
-    return dict(
+    qts, ratios = [], []
+    dip = mol.intor("int1e_r")
+    xyz_bohr = mol.atom_coords()
+    for s_ in range(X.shape[0]):
+        Ts = np.sqrt(2) * Co @ X[s_] @ Cv.T
+        q = mull(0.5 * (Ts + Ts.T))
+        mu_exact = -np.einsum("xij,ij->x", dip, Ts)
+        mu_q = -(q[:, None] * xyz_bohr).sum(0)
+        qts.append(q)
+        ratios.append(float(np.dot(mu_exact, mu_exact) / max(np.dot(mu_q, mu_q), 1e-30)))
+    return dict(qts=qts, dipole_ratio=ratios,
         qh=mull(np.outer(ch, ch)), ql=mull(np.outer(cl, cl)),
         q0=mol.atom_charges() - mull(2 * Co @ Co.T),
         qt=mull(0.5 * (T + T.T)),
@@ -53,6 +63,11 @@ def monomer_properties(mono: Monomer) -> Dict:
 def _coul(qa, xa, qb, xb) -> float:
     r = np.linalg.norm(xa[:, None] - xb[None], axis=-1) / BOHR_TO_ANGSTROM
     return float(qa @ (1 / r) @ qb) * HARTREE_TO_MEV
+
+
+def transition_charge_couplings(propsA: Dict, propsB: Dict) -> np.ndarray:
+    """Coulomb couplings of the Mulliken transition charges of every LE pair (meV)."""
+    return np.array([[_coul(qa, propsA["xyz"], qb, propsB["xyz"]) for qb in propsB["qts"]] for qa in propsA["qts"]])
 
 
 def pair_descriptors(monoA: Monomer, monoB: Monomer, propsA: Dict = None, propsB: Dict = None,

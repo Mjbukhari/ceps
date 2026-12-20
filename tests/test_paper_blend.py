@@ -52,29 +52,33 @@ def test_gauge(blend_results):
 
 def test_film_states(blend_results):
     s = blend_results["film"]["states"]
-    assert [round(x["E"] / 1000, 3) for x in s] == [1.884, 1.903, 1.923]
-    assert sorted(round(100 * x["ct"]) for x in s) == [42, 43, 43]
-    assert [round(x["pr"]) for x in s] == [10, 10, 11]
+    assert [round(x["E"] / 1000, 3) for x in s] == [1.863, 1.878, 1.910]
+    assert sorted(round(100 * x["ct"]) for x in s) == [40, 40, 41]
+    assert [round(x["pr"]) for x in s] == [10, 10, 14]
     assert all(x["pentacene_in_top15"] == 15 for x in s)
 
 
 def test_certificate_and_selection_table(blend_results):
     f = blend_results["film"]
     assert f["n_predicted"] == 314
-    assert (round(min(f["bound_states"])), round(max(f["bound_states"]))) == (136, 150)
-    assert r(f["band95"]) == 10.1
+    assert (round(min(f["bound_states"])), round(max(f["bound_states"]))) == (146, 156)
+    assert r(f["band95"]) == 9.9
     sel = f["selection"]
-    assert [round(sel["certificate"]["at"][n]) for n in (0, 20, 40, 80)] == [150, 83, 43, 10]
-    assert [round(sel["com"]["at"][n]) for n in (0, 20, 40, 80)] == [150, 131, 120, 94]
-    assert [round(sel["atom"]["at"][n]) for n in (0, 20, 40, 80)] == [150, 146, 141, 115]
-    assert [round(sel["random"]["at"][n]) for n in (0, 20, 40, 80)] == [150, 141, 133, 116]
-    assert (sel["certificate"]["cross"][100], sel["certificate"]["cross"][60], sel["certificate"]["cross"][40]) == (13, 32, 43)
-    assert sel["com"]["cross"][100] == 77 and sel["com"]["cross"][40] > 80
+    assert [round(sel["certificate"]["at"][n]) for n in (0, 20, 40, 80)] == [156, 92, 65, 24]
+    assert [round(sel["com"]["at"][n]) for n in (0, 20, 40, 80)] == [156, 137, 126, 104]
+    assert [round(sel["atom"]["at"][n]) for n in (0, 20, 40, 80)] == [156, 154, 152, 129]
+    assert [round(sel["random"]["at"][n]) for n in (0, 20, 40, 80)] == [156, 149, 140, 123]
+    assert (sel["certificate"]["cross"][100], sel["certificate"]["cross"][60], sel["certificate"]["cross"][40]) == (17, 42, 59)
+    assert sel["com"]["cross"][100] == 82 and sel["com"]["cross"][40] > 80
     assert sel["atom"]["cross"][100] > 80
-    assert r(sel["certificate"]["band40"]) == 4.1
-    assert (r(sel["com"]["band40"]), r(max(sel["atom"]["band40"], sel["random"]["band40"]))) == (8.7, 9.5)
-    assert f["n50"] == 22
-    assert f["n90"] == dict(certificate=67, com=261, atom=265)
+    assert r(sel["certificate"]["band40"]) == 4.3
+    assert (r(sel["com"]["band40"]), r(max(sel["atom"]["band40"], sel["random"]["band40"]))) == (8.5, 9.7)
+    assert f["n50"] == 25
+    assert f["n90"] == dict(certificate=79, com=265, atom=265)
+    lr = f["long_range"]
+    assert lr["n_site_pairs"] == 4609 and lr["n_above_5meV"] == 519
+    assert round(lr["max_abs"]) == 26
+    assert [round(x) for x in lr["shift"]] == [-21, -24, -14]
     assert f["top20_types"]["PP"] == 20
     assert f["closest20"]["types"] == dict(PP=1, PT=19, TT=0)
     assert (r(f["closest20"]["d_min"], 2), r(f["closest20"]["d_max"], 2)) == (2.26, 2.33)
@@ -91,8 +95,8 @@ def test_blend_windows(blend_results):
     w = blend_results["windows"]
     log = {e["n_ct"]: e for e in w["log"]}
     assert all(e["contains"] for e in w["log"])
-    assert round(log[0]["true_error"]) == 515
-    assert [r(log[n]["width"], 2) for n in (100, 120, 130)] == [10.55, 1.05, 0.48]
-    for n in (100, 120, 130):
+    assert round(log[0]["true_error"]) == 486
+    assert [r(log[n]["width"], 2) for n in (100, 120, 140)] == [21.40, 4.17, 0.82]
+    for n in (100, 120, 140):
         assert abs(log[n]["width"] - log[n]["true_error"]) < 1e-6      # pair floor exact
-    assert [round(log[n]["width_scalar"]) for n in (100, 120, 130)] == [120, 91, 91]
+    assert [round(log[n]["width_scalar"]) for n in (100, 120, 140)] == [104, 62, 55]

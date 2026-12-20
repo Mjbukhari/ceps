@@ -28,6 +28,7 @@ as a compressed NumPy archive (`.npz`) or an HDF5 file (`.h5`); both hold the sa
 | `pair_d_com`, `pair_d_atom` | (n_pairs,) | centre-of-mass and nearest-atom distance (optional) |
 | `atom_xyz`, `atom_site`, `atom_symbol` | (n_atoms, 3), (n_atoms,), (n_atoms,) | geometry (optional) |
 | `ct_couplings` | (n, 3) | inter-pair CT-CT couplings `(row, col, value)` in global CT numbering (optional) |
+| `le_couplings` | (n, 7) | long-range LE-LE couplings between molecules outside the pair list, `(site_i, site_j, state_k, state_l, value, error, scale)` (optional) |
 | `meta` | JSON string (npz) / attribute (h5) | provenance; also records `format`, `format_version`, units and block basis |
 
 ## Assembly
@@ -39,6 +40,8 @@ configurations of every pair in `pairs` order (`CT_ij`, then `CT_ji`). The full 
   coupling on one molecule);
 - every element that couples i with j, and the CT block of the pair, copied from the block;
 - CT configurations of different pairs uncoupled unless listed in `ct_couplings`.
+- LE states of molecules outside the pair list couple through `le_couplings`; their error bars add a fixed
+  term to the certificate that no pair recomputation removes.
 
 This is the assembly of the paper. `PairHamiltonian.assemble()` returns it as a dense matrix.
 

@@ -17,6 +17,9 @@ Assembly (identical to the paper):
 * Elements that couple A with B, and the CT block, are copied from the pair block.
 * CT configurations of different pairs do not couple, unless explicit inter-pair
   CT-CT couplings (three-body hops) are supplied in ``ct_couplings``.
+* Molecules outside the pair list carry no CT configurations, but their LE states can
+  still couple through ``le_couplings`` (long-range excitonic couplings, e.g. scaled
+  transition-charge couplings). Each of these carries its own error bar and scale.
 
 Every element carries a worst-case error bar (``errors``) and a statistical scale
 (``scales``). Computed (reference) blocks carry zero for both.
@@ -67,6 +70,10 @@ class PairHamiltonian:
     ct_couplings : (n, 3) array, optional
         Inter-pair CT-CT couplings as rows ``(ct_row, ct_col, value_meV)`` in the global
         CT numbering returned by :meth:`ct_index` (row/col stored as floats).
+    le_couplings : (n, 7) array, optional
+        Long-range LE-LE couplings between molecules that are not a pair, as rows
+        ``(site_i, site_j, state_k, state_l, value_meV, error_meV, scale_meV)``
+        (indices stored as floats). They enter the certificate as fixed contributions.
     meta : dict
         Free-form provenance (method, basis, code, ...).
     """
@@ -84,6 +91,7 @@ class PairHamiltonian:
     atom_site: Optional[np.ndarray] = None
     atom_symbol: Optional[np.ndarray] = None
     ct_couplings: Optional[np.ndarray] = None
+    le_couplings: Optional[np.ndarray] = None
     meta: Dict = field(default_factory=dict)
 
     def __post_init__(self):
@@ -104,6 +112,11 @@ class PairHamiltonian:
             self.computed = ~np.any(self.errors > 0, axis=(1, 2))
         self.computed = np.asarray(self.computed, bool).reshape(len(self.pairs))
         self._pos = {(int(i), int(j)): n for n, (i, j) in enumerate(self.pairs)}
+        if self.le_couplings is not None:
+            self.le_couplings = np.asarray(self.le_couplings, float).reshape(-1, 7)
+            for i, j in self.le_couplings[:, :2].astype(int):
+                if i == j or (min(i, j), max(i, j)) in self._pos:
+                    raise ValueError("le_couplings are for molecules outside the pair list")
 
     # ------------------------------------------------------------------ sizes and indices
     @property
@@ -184,7 +197,20 @@ class PairHamiltonian:
             for r, c, v in np.asarray(self.ct_couplings, float):
                 r, c = int(r), int(c)
                 H[r, c] = H[c, r] = v
+        if self.le_couplings is not None and len(self.le_couplings):
+            rows, cols = self.le_coupling_indices()
+            H[rows, cols] = self.le_couplings[:, 4]
+            H[cols, rows] = self.le_couplings[:, 4]
         return H
+
+    def le_coupling_indices(self):
+        """Global (row, col) indices of the long-range LE-LE couplings."""
+        if self.le_couplings is None or not len(self.le_couplings):
+            return np.zeros(0, int), np.zeros(0, int)
+        L = self.le_couplings
+        rows = L[:, 0].astype(int) * self.n_le + L[:, 2].astype(int)
+        cols = L[:, 1].astype(int) * self.n_le + L[:, 3].astype(int)
+        return rows, cols
 
     def site_energies(self) -> np.ndarray:
         """LE site energies including all pair shifts (n_sites, n_le), meV."""
@@ -232,7 +258,7 @@ class PairHamiltonian:
 
     # ------------------------------------------------------------------ I/O
     _ARRAYS = ("species", "le_energies", "pairs", "blocks", "errors", "scales", "computed",
-               "pair_d_com", "pair_d_atom", "atom_xyz", "atom_site", "atom_symbol", "ct_couplings")
+               "pair_d_com", "pair_d_atom", "atom_xyz", "atom_site", "atom_symbol", "ct_couplings", "le_couplings")
 
     def save(self, path: str) -> None:
         """Write to ``.npz`` or ``.h5``/``.hdf5`` (chosen by extension)."""

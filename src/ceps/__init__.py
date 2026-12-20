@@ -7,7 +7,7 @@ from .refine import refine, dorfler_mark
 from .attribution import path_attribution
 from .monomer import Monomer, rotate_monomer, canonical_signs
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 
 __all__ = ["PairHamiltonian", "block_labels", "PairBlockModel", "acene_features", "element_class", "elements",
            "Certificate", "energy_window", "pair_only_floor", "select_ct", "refine", "dorfler_mark",

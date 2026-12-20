@@ -10,7 +10,8 @@ and the first-order variance with element scales s_e (Eq. 11) is
     sigma_k^2 = sum_e s_e^2 (c_ij x_ki x_kj)^2,   c = 1 on the diagonal, 2 off it.
 
 Each element belongs to exactly one pair block, so both are sums over pairs. Recomputing a
-pair removes its contribution. The paper ranks pairs by their largest contribution over
+pair removes its contribution. Long-range LE-LE couplings outside the pair list
+(``PairHamiltonian.le_couplings``) add a fixed contribution that no pair recomputation removes. The paper ranks pairs by their largest contribution over
 the target states (selection curves) and reports the number of pairs that carry a given
 fraction of the summed indicator ``eta_P = sum_k eta^wc_{P,k}``.
 """
@@ -68,16 +69,24 @@ class Certificate:
                                        for n in self.pairs]).reshape(-1, self.n_states)
         self.variances = np.array([_pair_terms(X, self.ham.global_indices(n), self.ham.scales[n], True)
                                    for n in self.pairs]).reshape(-1, self.n_states)
+        # fixed contributions of the long-range LE-LE couplings (not tied to any pair)
+        rows, cols = self.ham.le_coupling_indices()
+        self.fixed_bound = np.zeros(self.n_states)
+        self.fixed_variance = np.zeros(self.n_states)
+        if len(rows):
+            err, scl = self.ham.le_couplings[:, 5], self.ham.le_couplings[:, 6]
+            self.fixed_bound = (2 * np.abs(X[rows]) * np.abs(X[cols]) * err[:, None]).sum(0)
+            self.fixed_variance = ((2 * X[rows] * X[cols]) ** 2 * (scl ** 2)[:, None]).sum(0)
 
     # ------------------------------------------------------------------ totals
     @property
     def bound(self) -> np.ndarray:
         """Worst-case first-order bound per state (meV)."""
-        return self.contributions.sum(0)
+        return self.contributions.sum(0) + self.fixed_bound
 
     @property
     def sigma(self) -> np.ndarray:
-        return np.sqrt(self.variances.sum(0))
+        return np.sqrt(self.variances.sum(0) + self.fixed_variance)
 
     @property
     def band95(self) -> float:
@@ -117,7 +126,7 @@ class Certificate:
         """Bound and band after recomputing the pairs of ``order`` one by one (static
         eigenvectors, as in the paper). Returns (bound[n], band95[n]) for n = 0..len(order)."""
         rem = self.bound.copy()
-        var = self.variances.sum(0).copy()
+        var = self.variances.sum(0) + self.fixed_variance
         b, s = [rem.max()], [2 * np.sqrt(var.max())]
         for q in order:
             rem = rem - self.contributions[q]

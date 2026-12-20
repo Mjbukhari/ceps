@@ -88,6 +88,12 @@ def film_and_selection(ds: BlendDataset, n_random: int = 50, seed: int = 0) -> D
     """Lowest states of the film, the certificate and the selection table (Table 3)."""
     ham = ds.film()
     cert = Certificate(ham, 3)
+    short = ds.film(long_range=False)
+    lr = ham.le_couplings
+    J00 = np.abs(lr[(lr[:, 2] == 0) & (lr[:, 3] == 0), 4])
+    long_range = dict(n_site_pairs=int(len(J00)), n_above_5meV=int((J00 > 5).sum()), max_abs=float(np.abs(lr[:, 4]).max()),
+                      shift=(cert.energies - np.linalg.eigvalsh(short.assemble())[:3]).tolist(),
+                      fixed_bound=cert.fixed_bound.tolist())
     states = []
     for s in range(3):
         v = cert.vectors[:, s]
@@ -112,7 +118,7 @@ def film_and_selection(ds: BlendDataset, n_random: int = 50, seed: int = 0) -> D
     top20 = [tuple(ham.pairs[cert.pairs[q]]) for q in eta_order[:20]]
     closest = sorted(ds.pair_list, key=lambda p: p["dall"])[:20]
     return dict(
-        states=states, bound_states=cert.bound.tolist(), band95=cert.band95, n_predicted=len(cert.pairs),
+        states=states, bound_states=cert.bound.tolist(), long_range=long_range, band95=cert.band95, n_predicted=len(cert.pairs),
         selection=sel,
         n50=cert.pairs_for_fraction(eta_order, 0.5),
         n90=dict(certificate=cert.pairs_for_fraction(eta_order, 0.9),
@@ -208,7 +214,7 @@ def main(argv=None):
             print(f"  learning curve n={n}:", {g: round(x, 1) for g, x in v.items()})
     if "windows" in out:
         for ent in out["windows"]["log"]:
-            if ent["n_ct"] in (0, 100, 120, 130):
+            if ent["n_ct"] in (0, 100, 120, 140):
                 print(f"  window n_CT={ent['n_ct']}: pair floor {ent['width']:.2f} meV, scalar floor "
                       f"{ent['width_scalar']:.1f} meV, true error {ent['true_error']:.2f} meV")
     if a.json:

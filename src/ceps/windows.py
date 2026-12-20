@@ -160,8 +160,9 @@ def selection_scores(H, kept, omitted_blocks, window: WindowResult, states=(0, 1
     sum_k (W^T u_k)_q^2 / (d_q - theta_k).
 
     ``denominators='block'`` (default) uses the eigenbasis of each CT block, as in Eq. 13 of
-    the paper; ``'diagonal'`` uses d_q = H_qq and the raw couplings. On the blend both give
-    the same windows at 100, 120 and 130 kept CT configurations.
+    the paper; ``'diagonal'`` uses d_q = H_qq and the raw couplings. On the pair-list-only blend
+    of version 0.1.0 both gave the same windows; with long-range couplings they pick slightly
+    different pairs (0.82 against 0.81 meV with 140 kept CT configurations).
     """
     K = list(kept); Q = [int(i) for b in omitted_blocks for i in b]
     Wm = H[np.ix_(K, Q)]

@@ -44,7 +44,8 @@ from ceps.datasets.blend import load_blend
 ds = load_blend()                       # 27 TDDFT pair blocks + film geometry
 model = ds.model()                      # Delta-models on the 24 training pairs
 eps, rms = model.error_bars()           # leave-one-out error bars of the 21 elements
-ham = ds.film(model, eps, rms)          # 882-state film Hamiltonian, CEPS format
+ham = ds.film(model, eps, rms)          # 882-state film Hamiltonian, CEPS format,
+                                        # with long-range J between all other molecules
 ham.save("blend_film.h5")
 
 cert = ceps.Certificate(ham, n_states=3)

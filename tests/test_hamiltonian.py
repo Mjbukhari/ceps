@@ -66,3 +66,42 @@ def test_replace_block_and_validation():
         PairHamiltonian(species=["a", "b"], le_energies=[[1, 2], [1, 2]], pairs=[(1, 0)], blocks=np.eye(6))
     with pytest.raises(ValueError):
         h.replace_block(0, np.triu(np.ones((6, 6))))
+
+
+def test_long_range_le_couplings():
+    """Long-range LE-LE couplings outside the pair list enter H and the certificate."""
+    import pytest
+    from ceps import PairHamiltonian, Certificate
+    from conftest import toy_hamiltonian
+    base = toy_hamiltonian(n_sites=4, err=1.0)
+    keep = [n for n, (i, j) in enumerate(base.pairs) if (i, j) != (0, 3)]
+    h = PairHamiltonian(species=base.species, le_energies=base.le_energies, pairs=base.pairs[keep],
+                        blocks=base.blocks[keep], errors=base.errors[keep], scales=base.scales[keep],
+                        computed=base.computed[keep],
+                        le_couplings=np.array([[0, 3, 0, 1, 12.5, 1.25, 0.5]]))
+    H = h.assemble()
+    assert H[0 * 2 + 0, 3 * 2 + 1] == H[3 * 2 + 1, 0] == 12.5
+    h0 = h.copy(); h0.le_couplings = None
+    D = H - h0.assemble()
+    assert np.count_nonzero(D) == 2 and D[0, 7] == D[7, 0] == 12.5
+    c, c0 = Certificate(h, 3), Certificate(h0, 3)
+    X = c.vectors
+    assert np.allclose(c.fixed_bound, 2 * np.abs(X[0]) * np.abs(X[7]) * 1.25)
+    assert np.allclose(c.bound, c.contributions.sum(0) + c.fixed_bound)
+    assert np.all(c.fixed_bound > 0) and np.allclose(c0.fixed_bound, 0)
+    b, _ = c.selection_curve(c.ranking("certificate"))
+    assert np.isclose(b[-1], c.fixed_bound.max())          # no pair recomputation removes it
+    with pytest.raises(ValueError):
+        PairHamiltonian(species=base.species, le_energies=base.le_energies, pairs=base.pairs,
+                        blocks=base.blocks, le_couplings=np.array([[0, 1, 0, 0, 1.0, 0.1, 0.0]]))
+
+
+def test_long_range_round_trip(tmp_path):
+    from ceps import PairHamiltonian
+    from conftest import toy_hamiltonian
+    base = toy_hamiltonian(n_sites=3)
+    h = PairHamiltonian(species=base.species, le_energies=base.le_energies, pairs=base.pairs[:2],
+                        blocks=base.blocks[:2], le_couplings=np.array([[1, 2, 1, 0, -3.0, 0.3, 0.0]]))
+    f = tmp_path / "h.npz"; h.save(str(f))
+    g = PairHamiltonian.load(str(f))
+    assert np.allclose(g.le_couplings, h.le_couplings) and np.allclose(g.assemble(), h.assemble())

@@ -50,6 +50,7 @@ class BlendDataset:
     blind: List[Pair]
     ref_monomers: dict                       # n_rings -> Monomer (reference frame)
     _desc: Optional[Dict[Pair, dict]] = field(default=None, repr=False)
+    _props: Optional[list] = field(default=None, repr=False)
 
     @property
     def species(self) -> List[str]:
@@ -81,6 +82,7 @@ class BlendDataset:
             from ..descriptors import monomer_properties, pair_descriptors
             monos = self.monomers()
             props = [monomer_properties(m) for m in monos]
+            self._props = props
             sp = self.species
             self._desc = {}
             for p in self.pair_list:
@@ -94,9 +96,39 @@ class BlendDataset:
         train = self.train if train is None else train
         return PairBlockModel(self.species_order, n_le=2).fit(self.descriptors(), {k: self.blocks[k] for k in train})
 
-    def film(self, model: Optional[PairBlockModel] = None, eps=None, rms=None) -> PairHamiltonian:
+    def long_range_couplings(self, model: PairBlockModel, rel_error: float = 0.10) -> np.ndarray:
+        """Excitonic couplings between molecules outside the pair list (paper, Section 3).
+
+        ``J_st = c_s c_t J^c_st`` with ``J^c`` the Coulomb coupling of the Mulliken transition
+        charges. ``c_0^2`` is the coefficient of ``J^c`` in the fitted J model; for higher LE
+        states ``c_s^2`` is the ratio of the TDA transition dipole to the dipole of the
+        transition charges. Error bars are ``rel_error`` times the value; scales are zero.
+        Rows as in ``PairHamiltonian.le_couplings``.
+        """
+        from ..descriptors import transition_charge_couplings
+        self.descriptors()
+        props = self._props
+        n_le = model.n_le
+        c0 = float(model.weights[(0, n_le)][1])
+        listed = set(self.pairs)
+        rows = []
+        for i in range(len(self.mols)):
+            ci = np.sqrt([c0] + list(props[i]["dipole_ratio"][1:n_le]))
+            for j in range(i + 1, len(self.mols)):
+                if (i, j) in listed:
+                    continue
+                cj = np.sqrt([c0] + list(props[j]["dipole_ratio"][1:n_le]))
+                J = np.outer(ci, cj) * transition_charge_couplings(props[i], props[j])[:n_le, :n_le]
+                for k in range(n_le):
+                    for l in range(n_le):
+                        rows.append((i, j, k, l, J[k, l], rel_error * abs(J[k, l]), 0.0))
+        return np.array(rows, float)
+
+    def film(self, model: Optional[PairBlockModel] = None, eps=None, rms=None,
+             long_range: bool = True) -> PairHamiltonian:
         """Film Hamiltonian: TDDFT blocks for the 27 computed pairs (zero error bars),
-        model predictions with LOO error bars for the other 314."""
+        model predictions with LOO error bars for the other 314, and (``long_range``)
+        scaled transition-charge couplings between all molecules outside the pair list."""
         model = model or self.model()
         if eps is None or rms is None:
             eps, rms = model.error_bars()
@@ -117,6 +149,7 @@ class BlendDataset:
                                pair_d_com=np.array([p["dcom"] for p in self.pair_list]),
                                pair_d_atom=np.array([p["dall"] for p in self.pair_list]),
                                atom_xyz=xyz, atom_site=site, atom_symbol=sym,
+                               le_couplings=self.long_range_couplings(model) if long_range else None,
                                meta=dict(system="pentacene:tetracene herringbone blend",
                                          reference="wB97X/6-31G TDA, projection diabatization, PySCF",
                                          model="CEPS linear Delta-models, LOO error bars"))
