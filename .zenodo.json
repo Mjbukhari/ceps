@@ -1,0 +1,10 @@
+{
+  "title": "CEPS: Certified Pair Selection for Exciton Hamiltonians of Large Molecular Aggregates",
+  "upload_type": "software",
+  "license": "MIT",
+  "creators": [
+    {"name": "Bukhari, Muhammad Javed", "affiliation": "COMSATS University Islamabad, Lahore Campus"}
+  ],
+  "description": "Python package for certified pair selection in LE/CT exciton Hamiltonians: physical pair descriptors, linear Delta-models with element error bars, first-order certificates with per-pair indicators, energy windows for CT truncation, adaptive refinement, a PySCF reader for diabatic pair blocks and a reader for the Ren, Chen and Liu aggregate Hamiltonians. The tests reproduce the pentacene:tetracene blend results of the paper from the raw TDDFT pair blocks.",
+  "keywords": ["excitons", "charge transfer", "error bounds", "TDDFT", "machine learning", "organic semiconductors"]
+}

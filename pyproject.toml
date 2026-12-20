@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ceps"
+version = "0.1.0"
+description = "Certified Pair Selection for exciton Hamiltonians of large molecular aggregates"
+readme = "README.md"
+license = {text = "MIT"}
+authors = [{name = "Muhammad Javed Bukhari"}]
+requires-python = ">=3.9"
+dependencies = ["numpy>=1.22", "scipy>=1.8"]
+keywords = ["excitons", "charge transfer", "TDDFT", "error bounds", "machine learning", "organic semiconductors"]
+classifiers = [
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Chemistry",
+    "Topic :: Scientific/Engineering :: Physics",
+]
+
+[project.optional-dependencies]
+pyscf = ["pyscf>=2.3"]
+io = ["h5py", "pandas"]
+test = ["pytest", "pyscf>=2.3", "h5py", "pandas"]
+all = ["pyscf>=2.3", "h5py", "pandas"]
+
+[project.scripts]
+ceps-reproduce = "ceps.reproduce:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["slow: takes more than a minute", "pyscf: runs a PySCF calculation", "rendata: needs the Ren, Chen and Liu data"]
