@@ -36,7 +36,7 @@ pytest ..               # checks them against the manuscript
 - `y6/results/`: our Y6 results: crystal dimer TDDFT (`gpu_batch1-3`, diabatic data in `results/dimers`, summaries in `results/summary`), monomers (`mono`), the film (`film_md` first film with the generic torsion, `film_md_v2` final film, five 1 ps frames), the crystal-trained model and its checks (`cheap`, `certificate`, `ct_rebuild`), the processed Unity run (`unity_extract`), and the final numbers (`final`).
 
 ## Not included, and why
-- **Full Y6 Unity archive (4.3 GB)**: raw outputs of the 200 film TDDFT calculations. Too large for the repository; see `../data/y6/README.md` for where it is published. The processed blocks and monomer data used by every number are in `y6/results/unity_extract`.
+- **Full Y6 Unity archive (4.3 GB)**: raw outputs of the 200 film TDDFT calculations, published on Figshare at https://doi.org/10.6084/m9.figshare.35502235 (see `../data/y6/README.md`). The processed blocks and monomer data used by every number are in `y6/results/unity_extract`.
 - **Amorphous pentacene film data** (800 molecules, 4,927 couplings): computed and published by Wechwithayakhlung, Packwood and co-workers (ref. `wechwithayakhlung2023` of the manuscript); obtain them from the authors. Descriptor caches built from their geometries are left out too.
 - **Y6 crystal structure**: CCDC 2015912, available from the Cambridge Crystallographic Data Centre.
 - **Software wheels** (PySCF, GPU4PySCF, CuPy, OpenMM, CUDA libraries): installable from PyPI; versions are in the notebooks.

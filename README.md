@@ -93,8 +93,8 @@ Liu CSV format are read by `ceps.io.ren`.
 manuscript: the pentacene:tetracene blend (TDDFT and DIALECT), the amorphous pentacene test,
 and the 4,000-molecule Y6 film (crystal TDDFT, film molecular dynamics, the autonomous
 selection run and the final certificate). `paper/README.md` maps each figure and table to its
-script and data and lists what is not included. The full raw Y6 archive (4.3 GB) is described
-in `data/y6/README.md`.
+script and data and lists what is not included. The full raw Y6 archive (4.3 GB) is on Figshare,
+https://doi.org/10.6084/m9.figshare.35502235 (see `data/y6/README.md`).
 
 ## Citation
 Please cite the paper and the software (`CITATION.cff`). The Zenodo DOI will be added here
