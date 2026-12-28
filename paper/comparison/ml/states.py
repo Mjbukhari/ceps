@@ -16,7 +16,8 @@ res = {}
 for m in ('krr', 'ani'):
     for s in (27, 3500):
         p = np.load(f'{pref}_{m}_{s}_0.npy'); tr = np.random.default_rng(100).choice(np.random.default_rng(1).permutation(len(Jg))[1427:], s, replace=False)
-        Jv = np.sign(Jg) * np.abs(p); Jv[tr] = Jg[tr]; res[f'{m}_{s}'] = np.abs(low(Jv) - wt).tolist()
+        Jv = np.sign(Jg) * np.abs(p); Jv[tr] = Jg[tr]; res[f'{m}_{s}'] = np.abs(low(Jv) - wt).tolist(); res[f'E_{m}_{s}'] = low(Jv).tolist()
 c = np.load(pcmp)
-for s in (0, 15): res[f'ceps_{s}'] = np.abs(c[f'w{s}'][:3] - c['wt'][:3]).tolist(); res[f'cepsb_{s}'] = c[f'b{s}'].tolist()
+for s in (0, 15): res[f'ceps_{s}'] = np.abs(c[f'w{s}'][:3] - c['wt'][:3]).tolist(); res[f'cepsb_{s}'] = c[f'b{s}'].tolist(); res[f'E_ceps_{s}'] = c[f'w{s}'][:3].tolist()
+res['E_tddft'] = wt.tolist()
 json.dump(res, open(out, 'w'), indent=1); print({k: np.round(v, 2).tolist() for k, v in res.items()})
