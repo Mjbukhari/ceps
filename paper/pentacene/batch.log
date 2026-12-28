@@ -1,0 +1,17 @@
+jc 24 1 coef [1.299] eps 16.0 LOO MAE 4.00 test MAE 4.91 max 28.6 inside 0.957 | viol cert 0/201 all 0/1608 45s
+jc 24 2 coef [1.062] eps 19.2 LOO MAE 4.67 test MAE 3.75 max 34.0 inside 0.992 | viol cert 0/201 all 0/1608 32s
+jc 24 3 coef [0.954] eps 15.3 LOO MAE 4.21 test MAE 3.82 max 42.3 inside 0.969 | viol cert 0/201 all 0/1608 34s
+jc 24 4 coef [1.123] eps 18.8 LOO MAE 4.41 test MAE 3.89 max 29.3 inside 0.991 | viol cert 0/201 all 0/1608 32s
+jc 24 5 coef [1.045] eps 18.5 LOO MAE 4.51 test MAE 3.73 max 35.2 inside 0.989 | viol cert 0/201 all 0/1608 32s
+jc 24 6 coef [1.161] eps 19.7 LOO MAE 3.40 test MAE 4.05 max 26.4 inside 0.993 | viol cert 0/201 all 0/1608 32s
+jc 24 7 coef [1.033] eps 16.7 LOO MAE 3.58 test MAE 3.73 max 36.2 inside 0.985 | viol cert 0/201 all 0/1608 31s
+jc 24 8 coef [1.09] eps 12.7 LOO MAE 3.12 test MAE 3.81 max 31.8 inside 0.949 | viol cert 0/201 all 0/1608 32s
+jc 24 9 coef [0.913] eps 15.9 LOO MAE 2.84 test MAE 3.96 max 45.4 inside 0.971 | viol cert 0/201 all 0/1608 32s
+paper 24 0 coef [-8.20000000e-02  1.18100000e+00  2.36104788e+05 -1.61513328e+05] eps 9.2 LOO MAE 2.74 test MAE 5.84 max 504.4 inside 0.857 | viol cert 12/201 all 1383/1608 34s
+paper 24 1 coef [-1.76200000e+00  1.16000000e+00  2.04321147e+05 -1.81234228e+05] eps 16.1 LOO MAE 2.80 test MAE 5.53 max 430.1 inside 0.957 | viol cert 10/201 all 1313/1608 33s
+paper 24 2 coef [8.93000000e-01 1.08200000e+00 2.90142850e+04 1.28982185e+05] eps 17.2 LOO MAE 4.10 test MAE 5.26 max 245.4 inside 0.945 | viol cert 1/201 all 1222/1608 34s
+paper 24 3 coef [-3.4700000e-01  1.0450000e+00  1.9482956e+04  1.3455683e+04] eps 17.1 LOO MAE 3.68 test MAE 3.44 max 36.1 inside 0.991 | viol cert 0/201 all 0/1608 32s
+paper 24 4 coef [ 1.30400000e+00  1.16100000e+00 -1.89614240e+05  2.93877109e+05] eps 54.6 LOO MAE 6.73 test MAE 5.93 max 396.0 inside 0.990 | viol cert 3/201 all 1309/1608 35s
+jc 12 0 coef [0.824] eps 22.4 LOO MAE 4.88 test MAE 4.40 max 52.2 inside 0.988 | viol cert 0/201 all 0/1608 33s
+jc 12 1 coef [1.142] eps 11.1 LOO MAE 3.67 test MAE 3.97 max 27.9 inside 0.918 | viol cert 0/201 all 0/1608 37s
+jc 12 2 coef [1.183] eps 12.8 LOO MAE 5.11 test MAE 4.15 max 25.8 inside 0.937 | viol cert 0/201 all 0/1608 32s

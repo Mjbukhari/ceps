@@ -1,0 +1,166 @@
+diff --git a/Cargo.toml b/Cargo.toml
+index 3bb8b80..84df321 100644
+--- a/Cargo.toml
++++ b/Cargo.toml
+@@ -40,7 +40,7 @@ ndarray = { version = "0.15.6", features = [
+ ] }
+ ndarray-npy = "0.8.1"
+ approx = "0.5.1"
+-ndarray-linalg = { version = "0.16", features = ["openblas-static"] }
++ndarray-linalg = { version = "0.16", features = ["openblas-system"] }
+ lapack = { version = "0.19", default-features = false }
+ lapack-src = {version = "0.13",features = ["openblas"]}
+ ndarray-stats = "0.5.1"
+diff --git a/dialect-dftb-core/Cargo.toml b/dialect-dftb-core/Cargo.toml
+index 8d19465..b799f1b 100644
+--- a/dialect-dftb-core/Cargo.toml
++++ b/dialect-dftb-core/Cargo.toml
+@@ -15,7 +15,7 @@ hashbrown = "0.13.2"
+ libm = "0.2.5"
+ nalgebra = "0.32.1"
+ ndarray = { version = "0.15.6", features = ["rayon"] }
+-ndarray-linalg = { version = "0.16", features = ["openblas-static"] }
++ndarray-linalg = { version = "0.16", features = ["openblas-system"] }
+ peroxide = { version = "0.32.1", features = ["serde"] }
+ ron = "0.6.6"
+ rusty-fitpack = { git = "https://github.com/einseler/Rusty-FITPACK" }
+diff --git a/dialect-dynamics/Cargo.toml b/dialect-dynamics/Cargo.toml
+index ba2bbd3..58514d8 100644
+--- a/dialect-dynamics/Cargo.toml
++++ b/dialect-dynamics/Cargo.toml
+@@ -14,7 +14,7 @@ ndarray = { version = "0.15.6", features = [
+     "blas",
+ ] }
+ approx = "0.5.1"
+-ndarray-linalg = { version = "0.16", features = ["openblas-static"] }
++ndarray-linalg = { version = "0.16", features = ["openblas-system"] }
+ ndarray-stats = "0.5.1"
+ phf = { version = "0.11.1", features = ["macros"] }
+ serde = { version = "1.0", features = ["derive"] }
+diff --git a/dialect-solvers/Cargo.toml b/dialect-solvers/Cargo.toml
+index d7a55ce..fdc1563 100644
+--- a/dialect-solvers/Cargo.toml
++++ b/dialect-solvers/Cargo.toml
+@@ -13,6 +13,6 @@ approx = "0.5.1"
+ dialect-utilities = { path = "../dialect-utilities" }
+ log = "0.4.17"
+ ndarray = { version = "0.15.6", features = ["approx", "rayon"] }
+-ndarray-linalg = { version = "0.16", features = ["openblas-static"] }
++ndarray-linalg = { version = "0.16", features = ["openblas-system"] }
+ ndarray-stats = "0.5.1"
+ rayon = "1.10.0"
+diff --git a/dialect-utilities/Cargo.toml b/dialect-utilities/Cargo.toml
+index 0089c0f..eef0ecb 100644
+--- a/dialect-utilities/Cargo.toml
++++ b/dialect-utilities/Cargo.toml
+@@ -22,7 +22,7 @@ hashbrown = "0.13.2"
+ lapack-src = { version = "0.13", features = ["openblas"] }
+ nalgebra = "0.32.1"
+ ndarray = { version = "0.15.6", features = ["rayon", "serde-1"] }
+-ndarray-linalg = { version = "0.16", features = ["openblas-static"] }
++ndarray-linalg = { version = "0.16", features = ["openblas-system"] }
+ ndarray-npy = "0.8.1"
+ ndarray-stats = "0.5.1"
+ rayon = "1.10.0"
+diff --git a/dialect-xtb-core/Cargo.toml b/dialect-xtb-core/Cargo.toml
+index 6d4233b..6d563c3 100644
+--- a/dialect-xtb-core/Cargo.toml
++++ b/dialect-xtb-core/Cargo.toml
+@@ -15,5 +15,5 @@ itertools = "0.10.5"
+ libm = "0.2.5"
+ nalgebra = "0.32.1"
+ ndarray = { version = "0.15.6", features = ["rayon"] }
+-ndarray-linalg = { version = "0.16", features = ["openblas-static"] }
++ndarray-linalg = { version = "0.16", features = ["openblas-system"] }
+ rayon = "1.10.0"
+diff --git a/dialect-xtb/Cargo.toml b/dialect-xtb/Cargo.toml
+index 96f5989..f662a95 100644
+--- a/dialect-xtb/Cargo.toml
++++ b/dialect-xtb/Cargo.toml
+@@ -24,7 +24,7 @@ libm = "0.2.5"
+ log = "0.4.17"
+ nalgebra = "0.32.1"
+ ndarray = { version = "0.15.6", features = ["serde-1", "approx", "rayon"] }
+-ndarray-linalg = { version = "0.16", features = ["openblas-static"] }
++ndarray-linalg = { version = "0.16", features = ["openblas-system"] }
+ ndarray-npy = "0.8.1"
+ ndarray-stats = "0.5.1"
+ petgraph = "0.6.3"
+diff --git a/src/fmo/lcmo/basis.rs b/src/fmo/lcmo/basis.rs
+index 6cda2b6..14624fd 100644
+--- a/src/fmo/lcmo/basis.rs
++++ b/src/fmo/lcmo/basis.rs
+@@ -74,9 +74,18 @@ impl SuperSystem<'_> {
+         if n_ct > 0 {
+             // create ct indices
+             let mut idx_vec: Vec<(usize, usize)> = Vec::new();
++            // LOCAL TEST PATCH: DIALECT_CT_NEAR_ONLY keeps CT states only for real (non-ESD) pairs.
++            let near_only = std::env::var("DIALECT_CT_NEAR_ONLY").is_ok();
+             for i in 0..self.n_mol {
+                 for j in 0..self.n_mol {
+                     if j > i {
++                        if near_only {
++                            let t: PairType = self.properties.type_of_pair(
++                                self.monomers[i].index, self.monomers[j].index);
++                            if t != PairType::Pair {
++                                continue;
++                            }
++                        }
+                         idx_vec.push((i, j));
+                     }
+                 }
+@@ -297,6 +306,54 @@ impl SuperSystem<'_> {
+             });
+         let mut h: Array2<f64> = Array::from(h).into_shape((dim, dim)).unwrap();
+ 
++        // LOCAL TEST PATCH: dump the full diabatic LE+CT Hamiltonian and its basis labels.
++        if std::env::var("DIALECT_DUMP_H").is_ok() {
++            let d = h.diag().to_owned();
++            let h_sym: Array2<f64> = &h + &h.t() - Array::from_diag(&d);
++            write_npy("exciton_hamiltonian.npy", &h_sym).unwrap();
++            let mut lab = String::from("# idx type monomer_hole monomer_elec state_index diag_au\n");
++            for (idx, st) in states.iter().enumerate() {
++                match st {
++                    BasisState::LE(ref a) => lab.push_str(&format!(
++                        "{} LE {} {} {} {:.10}\n", idx, a.monomer.index, a.monomer.index, a.n, h_sym[[idx, idx]])),
++                    BasisState::PairCT(ref a) => lab.push_str(&format!(
++                        "{} CT {} {} {} {:.10}\n", idx, a.m_h, a.m_l, a.state_index, h_sym[[idx, idx]])),
++                }
++            }
++            std::fs::write("exciton_basis.txt", lab).unwrap();
++            println!("Wrote exciton_hamiltonian.npy ({} x {}) and exciton_basis.txt", dim, dim);
++            // gauge data: per monomer atoms, AO labels, HOMO/LUMO; per LE q_trans; per CT c(HOMO->LUMO)
++            let mut g = String::new();
++            for mol in self.monomers.iter() {
++                let homo = mol.properties.homo().unwrap();
++                let orbs = mol.properties.orbs().unwrap();
++                g.push_str(&format!("MONO {} {} {}\n", mol.index, homo, orbs.nrows()));
++                for at in atoms[mol.slice.atom_as_range()].iter() {
++                    g.push_str(&format!("ATOM {} {:.8} {:.8} {:.8}", at.number, at.xyz[0], at.xyz[1], at.xyz[2]));
++                    for o in at.valorbs.iter() { g.push_str(&format!(" {}:{}", o.l, o.m)); }
++                    g.push_str("\n");
++                }
++                let h: Vec<String> = orbs.column(homo).iter().map(|x| format!("{:.10}", x)).collect();
++                let l: Vec<String> = orbs.column(homo + 1).iter().map(|x| format!("{:.10}", x)).collect();
++                g.push_str(&format!("HOMO {}\nLUMO {}\n", h.join(" "), l.join(" ")));
++            }
++            for (idx, st) in states.iter().enumerate() {
++                match st {
++                    BasisState::LE(ref a) => {
++                        let q: Vec<String> = a.q_trans.iter().map(|x| format!("{:.10}", x)).collect();
++                        g.push_str(&format!("LEQ {} {} {} {}\n", idx, a.monomer.index, a.n, q.join(" ")));
++                    }
++                    BasisState::PairCT(ref a) => {
++                        let ev = &a.eigenvectors;
++                        let (no, _nv) = ev.dim();
++                        let w: f64 = ev.iter().map(|x| x * x).sum();
++                        g.push_str(&format!("CTC {} {} {} {:.10} {:.10}\n", idx, a.m_h, a.m_l, ev[[no - 1, 0]], w));
++                    }
++                }
++            }
++            std::fs::write("exciton_gauge.txt", g).unwrap();
++        }
++
+         let energies: Array1<f64>;
+         let eigvectors: Array2<f64>;
+ 

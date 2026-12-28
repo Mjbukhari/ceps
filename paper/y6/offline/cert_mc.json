@@ -1,0 +1,12 @@
+{
+ "1": {
+  "state": 1,
+  "E_meV": 1494.890037194219,
+  "window_meV": 42.86785418004001,
+  "first_order_meV": 19.516267285673067,
+  "ct_weight": 0.013824315892175462,
+  "n_dominant_unmeasured": 0,
+  "dominant_unmeasured": [],
+  "top_molecule": 3862
+ }
+}

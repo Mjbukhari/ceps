@@ -1,0 +1,29 @@
+{
+ "note": "Stored values only, no new calculations. Energies meV unless stated.",
+ "state1_final": {
+  "E_meV": 1494.9, "residual_window_meV": 39.6, "first_order_meV": 17.4,
+  "residual_interval_meV": [1455.3, 1534.5],
+  "upper_bound_meV": 1512.3, "upper_bound_rule": "E + first-order, same rule as the Unity REPORT upper bound (1504.2 + 108.2 = 1612.4)",
+  "setting": "certify_mc.py, NUM=1.0 meV numerical bar on measured elements, S3/S4 Loewdin fold at the state's own energy with exact slope bound over +-window; fixed-point continued from lam=1495, half=43 until the image window (39.6) sat inside the assumed one (39.6); dominant/tail caps CT 662, shift 198, J 62, LE-CT 145, S1-S2 72, CT-CT 4, site 527; tau=1e-3, 0 dominant unmeasured",
+  "superseded": "cert_mc.json (window 42.87, first-order 19.52) is the same setting stopped one step earlier (iter 3 of the first loop, half=50)",
+  "character": "dark LE on twisted molecule 3862, CT weight 0.01"
+ },
+ "history": [
+  {"stage": "Unity round 1 = crystal-only v8 model (10 crystal pairs + 4 monomers)", "gpu_h": 0.0, "pairs_measured": 0, "mols_measured": 0, "E_meV": 1584.3, "residual_meV": 232.2, "first_order_meV": 176.4, "upper_meV": 1760.7},
+  {"stage": "Unity round 2", "gpu_h": 26.26, "pairs_measured": 16, "mols_measured": 63, "E_meV": 1580.2, "residual_meV": 1761.4, "first_order_meV": 1479.5, "upper_meV": 3059.7},
+  {"stage": "Unity round 3", "gpu_h": 40.01, "pairs_measured": 32, "mols_measured": 108, "E_meV": 1330.7, "residual_meV": 1699.6, "first_order_meV": 1403.4, "upper_meV": 2734.0},
+  {"stage": "Unity round 4 (cap stop), single-channel blocks", "gpu_h": 58.05, "pairs_measured": 48, "mols_measured": 152, "E_meV": 1504.2, "residual_meV": 322.9, "first_order_meV": 108.2, "upper_meV": 1612.4},
+  {"stage": "multi-channel blocks, fold at 1600 meV, 3 meV bar", "E_meV": 1494, "residual_meV": 143, "first_order_meV": 84},
+  {"stage": "multi-channel, fold at own energy, 3 meV bar (converged)", "E_meV": 1495, "residual_meV": 82, "first_order_meV": 50},
+  {"stage": "multi-channel, fold at own energy, 1 meV bar (final)", "E_meV": 1494.9, "residual_meV": 39.6, "first_order_meV": 17.4}
+ ],
+ "history_note": "Rounds 2-3 windows grew because measured-data model checks raised the bar floors copied to all unmeasured elements (worst-case floors: CT 471 then 662, shift 146 then 198) while the lowest state moved onto poorly modelled twisted molecules; round 1 window is crystal-calibrated and not comparable as a film guarantee.",
+ "picking": {
+  "rule": "Unity run_all: each round 16 pairs + 32 monomers chosen by CEPS score (largest drop of the first-order bound for pairs, largest drop of the site bar for monomers); pairs' own molecules added automatically",
+  "round1_picks": {"pairs": 16, "pairs_by_why": {"start set": 5, "CEPS first-order drop": 11}, "monomers": 38, "monomers_by_why": {"calibration set": 4, "CEPS site-bar drop": 34}},
+  "round2_picks": {"pairs": 16, "all_CEPS": true, "monomers": 32},
+  "round3_picks": {"pairs": 16, "all_CEPS": true, "monomers": 32},
+  "round4_picks": "none, GPU-hour cap reached",
+  "totals": {"pairs": 48, "molecules": 152, "gpu_h": 58.1}
+ }
+}

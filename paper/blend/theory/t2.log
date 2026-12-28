@@ -1,0 +1,19 @@
+0 done
+1 done
+2 done
+3 done
+4 done
+5 done
+inequality failures (Davis-Kahan drift) 0 (exact drift) 0 of 60
+{'seed': 0, 't': 0, 'b': np.float64(138.66), 'b_next': np.float64(1589.36), 'rhs': np.float64(8001.08), 'kappa': 12.387, 'Sq_over_bu': np.float64(0.999), 'q_over_M': 0.0017, 'drift': np.float64(7987.29), 'drift_post': np.float64(2285.118), 'rhs_post': np.float64(2298.91), 'ok': True, 'ok_post': True}
+{'seed': 0, 't': 1, 'b': np.float64(1589.36), 'b_next': np.float64(1612.05), 'rhs': np.float64(20897.77), 'kappa': 1.0, 'Sq_over_bu': np.float64(1.0), 'q_over_M': 0.0017, 'drift': np.float64(20780.32), 'drift_post': np.float64(2305.278), 'rhs_post': np.float64(2422.73), 'ok': True, 'ok_post': True}
+{'seed': 0, 't': 2, 'b': np.float64(1612.05), 'b_next': np.float64(1080.09), 'rhs': np.float64(105528.45), 'kappa': 4.53, 'Sq_over_bu': np.float64(0.999), 'q_over_M': 0.0017, 'drift': np.float64(105403.07), 'drift_post': np.float64(2245.918), 'rhs_post': np.float64(2371.3), 'ok': True, 'ok_post': True}
+{'seed': 0, 't': 3, 'b': np.float64(1080.09), 'b_next': np.float64(89.22), 'rhs': np.float64(162686.59), 'kappa': 1.0, 'Sq_over_bu': np.float64(0.916), 'q_over_M': 0.0017, 'drift': np.float64(162544.61), 'drift_post': np.float64(166.509), 'rhs_post': np.float64(308.48), 'ok': True, 'ok_post': True}
+{'seed': 0, 't': 4, 'b': np.float64(89.22), 'b_next': np.float64(17.33), 'rhs': np.float64(15115.4), 'kappa': 1.062, 'Sq_over_bu': np.float64(0.862), 'q_over_M': 0.0017, 'drift': np.float64(15093.98), 'drift_post': np.float64(47.354), 'rhs_post': np.float64(68.78), 'ok': True, 'ok_post': True}
+{'seed': 0, 't': 5, 'b': np.float64(17.33), 'b_next': np.float64(6.74), 'rhs': np.float64(1256.85), 'kappa': 1.0, 'Sq_over_bu': np.float64(0.944), 'q_over_M': 0.0018, 'drift': np.float64(1249.76), 'drift_post': np.float64(2.403), 'rhs_post': np.float64(9.5), 'ok': True, 'ok_post': True}
+{'seed': 0, 't': 6, 'b': np.float64(6.74), 'b_next': np.float64(7.22), 'rhs': np.float64(258.24), 'kappa': 10.384, 'Sq_over_bu': np.float64(0.524), 'q_over_M': 0.0018, 'drift': np.float64(248.76), 'drift_post': np.float64(1.354), 'rhs_post': np.float64(10.84), 'ok': True, 'ok_post': True}
+{'seed': 0, 't': 7, 'b': np.float64(7.22), 'b_next': np.float64(6.6), 'rhs': np.float64(143.88), 'kappa': 1.0, 'Sq_over_bu': np.float64(0.532), 'q_over_M': 0.0018, 'drift': np.float64(137.29), 'drift_post': np.float64(0.242), 'rhs_post': np.float64(6.84), 'ok': True, 'ok_post': True}
+{'seed': 0, 't': 8, 'b': np.float64(6.6), 'b_next': np.float64(6.33), 'rhs': np.float64(80.17), 'kappa': 1.0, 'Sq_over_bu': np.float64(0.476), 'q_over_M': 0.0018, 'drift': np.float64(73.84), 'drift_post': np.float64(0.163), 'rhs_post': np.float64(6.5), 'ok': True, 'ok_post': True}
+{'seed': 0, 't': 9, 'b': np.float64(6.33), 'b_next': np.float64(6.19), 'rhs': np.float64(46.73), 'kappa': 1.0, 'Sq_over_bu': np.float64(0.468), 'q_over_M': 0.0018, 'drift': np.float64(40.53), 'drift_post': np.float64(0.102), 'rhs_post': np.float64(6.3), 'ok': True, 'ok_post': True}
+{'seed': 1, 't': 0, 'b': np.float64(167.81), 'b_next': np.float64(43.4), 'rhs': np.float64(2357.56), 'kappa': 6.032, 'Sq_over_bu': np.float64(0.887), 'q_over_M': 0.0018, 'drift': np.float64(2219.8), 'drift_post': np.float64(62.822), 'rhs_post': np.float64(200.58), 'ok': True, 'ok_post': True}
+{'seed': 1, 't': 1, 'b': np.float64(43.4), 'b_next': np.float64(10.83), 'rhs': np.float64(1216.04), 'kappa': 1.44, 'Sq_over_bu': np.float64(0.857), 'q_over_M': 0.0018, 'drift': np.float64(1202.68), 'drift_post': np.float64(19.067), 'rhs_post': np.float64(32.43), 'ok': True, 'ok_post': True}

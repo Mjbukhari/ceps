@@ -1,0 +1,11 @@
+   15 deg  B3LYP/6-31G* -1433.90873351 Ha  conv True  128s
+   30 deg  B3LYP/6-31G* -1433.90613881 Ha  conv True  124s
+   45 deg  B3LYP/6-31G* -1433.90224383 Ha  conv True  123s
+   60 deg  B3LYP/6-31G* -1433.89791739 Ha  conv True  114s
+   75 deg  B3LYP/6-31G* -1433.89439709 Ha  conv True  119s
+  105 deg  B3LYP/6-31G* -1433.89408244 Ha  conv True  134s
+  120 deg  B3LYP/6-31G* -1433.89873169 Ha  conv True  140s
+  135 deg  B3LYP/6-31G* -1433.90338908 Ha  conv True  132s
+  150 deg  B3LYP/6-31G* -1433.90719909 Ha  conv True  127s
+  165 deg  B3LYP/6-31G* -1433.90952683 Ha  conv True  152s
+  180 deg  B3LYP/6-31G* -1433.91021196 Ha  conv True  143s

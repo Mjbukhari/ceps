@@ -1,0 +1,19 @@
+{
+ "note": "Stored data only. Per-job wall seconds are inside the raw npz files on Unity (key 'seconds'); they were not in the extract, so no per-job mean/range here.",
+ "unity_run": {
+  "job": 3622342, "partition": "uri-gpu", "slurm_constraint": "a100-80g|h100", "gpus_per_worker": 1, "workers_at_once": 12,
+  "gpu_model_note": "each worker got an A100-80GB or an H100; which one per job is not in the stored files",
+  "rounds": [
+   {"round": "1->2", "jobs": 93, "content": "16 film pairs (12 roots) + 63 film monomers (4 states) + 14 crystal recheck jobs (4 monomers, 10 pairs)", "gpu_h": 26.26, "wall_h": 6.34},
+   {"round": "2->3", "jobs": 61, "content": "16 film pairs + 45 new film monomers", "gpu_h": 13.75, "wall_h": 3.24},
+   {"round": "3->4", "jobs": 60, "content": "16 film pairs + 44 new film monomers", "gpu_h": 18.04, "wall_h": 3.55}
+  ],
+  "total_gpu_h": 58.05,
+  "split_note": "Rounds 2 and 3 have nearly the same job mix but 13.75 vs 18.04 GPU-h, so the dimer/monomer/crystal split cannot be solved from round totals. Rough average: about 15.9 GPU-h per round of 16 film dimers + ~45 film monomers."
+ },
+ "kaggle_T4": {
+  "monomer_4_states": {"hours": 0.20, "detail": "SCF 238 s + TDA 491 s, 659 AO, Kaggle T4 probe Dec 21"},
+  "dimer_10_roots": {"hours": 3.2, "detail": "film pair f4268 on one T4, Dec 23 log (dimer SCF converged at 1635 s; the next job started at about 11,660 s); batch 1: 4 crystal pairs in about 6 h wall on 2 T4s"},
+  "dimer_12_roots": "no T4 timing stored"
+ }
+}

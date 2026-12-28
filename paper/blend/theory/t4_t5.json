@@ -1,0 +1,12 @@
+{
+ "t4": {
+  "trials": 20000,
+  "empirical": 0.0179,
+  "markov_bound": 0.3333333333333333
+ },
+ "t5": {
+  "trials": 3000,
+  "residual_failures": 0,
+  "kato_temple_failures": 0
+ }
+}

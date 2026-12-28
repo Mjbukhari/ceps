@@ -1,0 +1,68 @@
+[
+ {
+  "E": 1909.5713181227763,
+  "bound": 502.3301636987756,
+  "breakdown": {
+   "S1-S2 mixing": 70,
+   "coupling J": 67,
+   "neighbour shift": 314,
+   "site energy": 52
+  },
+  "n_mol": 1.1037440175686533
+ },
+ {
+  "E": 1920.7706906707758,
+  "bound": 381.0062664298056,
+  "breakdown": {
+   "S1-S2 mixing": 35,
+   "coupling J": 43,
+   "neighbour shift": 260,
+   "site energy": 43
+  },
+  "n_mol": 0.7202245431129309
+ },
+ {
+  "E": 1923.2436285809881,
+  "bound": 486.50802383327516,
+  "breakdown": {
+   "S1-S2 mixing": 104,
+   "coupling J": 74,
+   "neighbour shift": 270,
+   "site energy": 39
+  },
+  "n_mol": 0.9819934407639703
+ },
+ {
+  "E": 1936.278493017605,
+  "bound": 410.0816545926894,
+  "breakdown": {
+   "S1-S2 mixing": 33,
+   "coupling J": 52,
+   "neighbour shift": 289,
+   "site energy": 37
+  },
+  "n_mol": 0.8445916934154334
+ },
+ {
+  "E": 1937.6512693507489,
+  "bound": 436.6192645538616,
+  "breakdown": {
+   "S1-S2 mixing": 56,
+   "coupling J": 61,
+   "neighbour shift": 268,
+   "site energy": 52
+  },
+  "n_mol": 1.171286192142755
+ },
+ {
+  "E": 1938.5796436449632,
+  "bound": 437.17350231179194,
+  "breakdown": {
+   "S1-S2 mixing": 53,
+   "coupling J": 59,
+   "neighbour shift": 282,
+   "site energy": 44
+  },
+  "n_mol": 1.8229376638559152
+ }
+]

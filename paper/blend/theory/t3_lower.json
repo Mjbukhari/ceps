@@ -1,0 +1,8 @@
+{
+ "random": {
+  "trials": 4000,
+  "L1_failures": 0,
+  "L2_failures": 0,
+  "median_gap_to_true": 7.563106764164029
+ }
+}

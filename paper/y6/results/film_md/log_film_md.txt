@@ -1,0 +1,12 @@
+film: 4000 molecules x 187 atoms, box (A) [[170.3, 0.0, 0.0], [-30.3, 190.7, 0.0], [1.1, -45.5, 265.3]]
+system: 748000 atoms, 344000 constraints
+platform CPU
+E start 2993597.912517748 kJ/mol
+E min 610155.5769259122 kJ/mol
+5 ps  E 2961892.7706973352 kJ/mol  density 1.119 g/cm3  segment 6997 s  used 2.33 h
+10 ps  E 2965523.3777014134 kJ/mol  density 1.119 g/cm3  segment 6841 s  used 4.23 h
+15 ps  E 2957443.2371938485 kJ/mol  density 1.119 g/cm3  segment 6645 s  used 6.07 h
+20 ps  E 2953288.6380699994 kJ/mol  density 1.119 g/cm3  segment 6656 s  used 7.92 h
+25 ps  E 2956198.628145716 kJ/mol  density 1.118 g/cm3  segment 6686 s  used 9.78 h
+stopping: time budget. Rerun with this output attached to continue.
+film MD paused

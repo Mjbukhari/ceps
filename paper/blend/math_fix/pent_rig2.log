@@ -1,0 +1,14 @@
+seed 0 eps 5.80 mae 0.578 inside bars 1.0000
+seed 1 eps 5.99 mae 0.561 inside bars 1.0000
+seed 2 eps 5.54 mae 0.571 inside bars 1.0000
+seed 3 eps 6.74 mae 0.535 inside bars 1.0000
+seed 4 eps 6.52 mae 0.535 inside bars 1.0000
+tests 6060 rigorous inside 6060 first-order inside 6060 steps with all bars valid 2020 / 2020
+median ratio rigorous/first 5.79, median ratio rigorous/true 281.5
+Kato-Temple gap certified in 0 tests, inside 0
+cert step 0 median first 11.81  rigorous 67.73  KT-sharpened 67.73  true 0.383
+cert step 3 median first 9.18  rigorous 64.44  KT-sharpened 64.44  true 0.250
+cert step 20 median first 2.78  rigorous 57.90  KT-sharpened 57.90  true 0.110
+cert step 40 median first 1.28  rigorous 54.68  KT-sharpened 54.68  true 0.011
+cert step 100 median first 0.33  rigorous 54.34  KT-sharpened 54.34  true 0.004
+overall median sharpened/first 5.79

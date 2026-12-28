@@ -1,0 +1,49 @@
+jobtype = "sp"
+method = "dftb"
+verbose = 0
+n_cores = 4
+
+[molecule]
+charge = 0
+multiplicity = 1
+
+[scc]
+max_cycles = 250
+charge_conv = 1.0e-8
+energy_conv = 1.0e-8
+
+[dftb]
+gaussian_gamma = false
+shell_resolved_gamma = false
+
+[dftb.lc]
+enabled = true
+radius = 3.33333333333
+
+[dftb.slater_koster]
+use_external_skf = true
+skf_directory = "/home/user/dl/skf/ob2/skfiles/split"
+
+[excited]
+enabled = true
+nstates = 100
+
+[excited.davidson]
+iterations = 100
+convergence = 1.0e-5
+subspace_multiplier = 10
+
+[fmo]
+enabled = true
+vdw_scaling = 2.0
+
+[fmo.lc_tddftb]
+restrict_active_space = true
+active_space_threshold_le = 1.0e-4
+active_space_threshold_ct = 1.0e-4
+n_le = 2
+n_ct = 1
+calculate_all_states = true
+
+[dispersion]
+enabled = false

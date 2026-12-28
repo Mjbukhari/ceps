@@ -1,0 +1,77 @@
+{
+ "L9_s0": {
+  "N": 729,
+  "pairs": 4634,
+  "defects": 3,
+  "monomers_stage1": 729,
+  "exclusion_pairs": 3905,
+  "pairs_stage2": 3905,
+  "b_history": [
+   5.54
+  ],
+  "theta": 961.4,
+  "true_lambda1": 961.4
+ },
+ "L11_s0": {
+  "N": 1331,
+  "pairs": 8665,
+  "defects": 6,
+  "monomers_stage1": 1331,
+  "exclusion_pairs": 7334,
+  "pairs_stage2": 7346,
+  "b_history": [
+   3710.96,
+   3769.81,
+   3707.34,
+   4.57
+  ],
+  "theta": 1323.8,
+  "true_lambda1": 1323.8
+ },
+ "L13_s0": {
+  "N": 2197,
+  "pairs": 14583,
+  "defects": 9,
+  "monomers_stage1": 2197,
+  "exclusion_pairs": 12386,
+  "pairs_stage2": 12402,
+  "b_history": [
+   3948.19,
+   3927.88,
+   3995.91,
+   3971.37,
+   5.06
+  ],
+  "theta": 1291.6,
+  "true_lambda1": 1291.6
+ },
+ "L15_s0": {
+  "N": 3375,
+  "pairs": 22706,
+  "defects": 16,
+  "monomers_stage1": 3375,
+  "exclusion_pairs": 19331,
+  "pairs_stage2": 19335,
+  "b_history": [
+   4801.26,
+   5.38
+  ],
+  "theta": 552.1,
+  "true_lambda1": 552.1
+ },
+ "L17_s0": {
+  "N": 4913,
+  "pairs": 33345,
+  "defects": 10,
+  "monomers_stage1": 4913,
+  "exclusion_pairs": 28432,
+  "pairs_stage2": 28440,
+  "b_history": [
+   4340.77,
+   4364.07,
+   5.44
+  ],
+  "theta": 937.3,
+  "true_lambda1": 937.3
+ }
+}

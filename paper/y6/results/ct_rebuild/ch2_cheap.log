@@ -1,0 +1,26 @@
+mol 1: ESP fit err 0.070, HOMO -6.255 LUMO -3.079 eV
+mol 2: ESP fit err 0.072, HOMO -6.255 LUMO -3.079 eV
+mol 3: ESP fit err 0.079, HOMO -6.299 LUMO -2.765 eV
+mol 4: ESP fit err 0.078, HOMO -6.299 LUMO -2.765 eV
+c01 CT_A->B: TDDFT    nan  HOMO-LUMO config   2799  3x3 channel lowest   2771  captured 0.00
+c01 CT_B->A: TDDFT   2493  HOMO-LUMO config   2579  3x3 channel lowest   2549  captured 0.91
+c02 CT_A->B: TDDFT   2929  HOMO-LUMO config   3008  3x3 channel lowest   2970  captured 0.87
+c02 CT_B->A: TDDFT    nan  HOMO-LUMO config   3106  3x3 channel lowest   3079  captured 0.00
+c03 CT_A->B: TDDFT   2785  HOMO-LUMO config   2809  3x3 channel lowest   2793  captured 0.95
+c03 CT_B->A: TDDFT   2785  HOMO-LUMO config   2809  3x3 channel lowest   2793  captured 0.95
+c04 CT_A->B: TDDFT    nan  HOMO-LUMO config   3110  3x3 channel lowest   3070  captured 0.02
+c04 CT_B->A: TDDFT    nan  HOMO-LUMO config   3110  3x3 channel lowest   3070  captured 0.02
+c05 CT_A->B: TDDFT   1850  HOMO-LUMO config   2024  3x3 channel lowest   1770  captured 0.78
+c05 CT_B->A: TDDFT   1850  HOMO-LUMO config   2026  3x3 channel lowest   1772  captured 0.78
+c06 CT_A->B: TDDFT   2649  HOMO-LUMO config   2915  3x3 channel lowest   2611  captured 0.52
+c06 CT_B->A: TDDFT   2649  HOMO-LUMO config   2914  3x3 channel lowest   2610  captured 0.52
+c07 CT_A->B: TDDFT   2376  HOMO-LUMO config   2557  3x3 channel lowest   2373  captured 0.69
+c07 CT_B->A: TDDFT   2332  HOMO-LUMO config   2413  3x3 channel lowest   2211  captured 0.90
+c08 CT_A->B: TDDFT    nan  HOMO-LUMO config   2648  3x3 channel lowest   2175  captured 0.46
+c08 CT_B->A: TDDFT    nan  HOMO-LUMO config   2648  3x3 channel lowest   2171  captured 0.46
+c09 CT_A->B: TDDFT   2328  HOMO-LUMO config   2608  3x3 channel lowest   2321  captured 0.69
+c09 CT_B->A: TDDFT   2328  HOMO-LUMO config   2616  3x3 channel lowest   2333  captured 0.69
+c10 CT_A->B: TDDFT   2561  HOMO-LUMO config   2764  3x3 channel lowest   2610  captured 0.62
+c10 CT_B->A: TDDFT   2304  HOMO-LUMO config   2366  3x3 channel lowest   2235  captured 0.80
+cheap base: offset -156, held-out rms 105, max 154 meV
+cheap eff: offset 19, held-out rms 56, max 109 meV

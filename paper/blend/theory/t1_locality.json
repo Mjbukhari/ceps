@@ -1,0 +1,117 @@
+{
+ "8": {
+  "N": 512,
+  "n": 6306,
+  "blocks": 3153,
+  "gap": 5.6,
+  "s": 2509.5,
+  "mu": 0.0006,
+  "maxamp": 0.583,
+  "locality_violations": 0,
+  "b0": 211.9,
+  "m_tau": {
+   "eref0.05_tau50": 5,
+   "eref0.05_tau20": 15,
+   "eref0.05_tau10": "floor",
+   "eref0.05_tau5": "floor",
+   "eref0.05_tau3": "floor",
+   "eref0.01_tau50": 4,
+   "eref0.01_tau20": 11,
+   "eref0.01_tau10": 16,
+   "eref0.01_tau5": 22,
+   "eref0.01_tau3": 29
+  }
+ },
+ "11": {
+  "N": 1331,
+  "n": 17370,
+  "blocks": 8685,
+  "gap": 183.6,
+  "s": 2826.0,
+  "mu": 0.0161,
+  "maxamp": 0.606,
+  "locality_violations": 0,
+  "b0": 166.8,
+  "m_tau": {
+   "eref0.05_tau50": 3,
+   "eref0.05_tau20": 12,
+   "eref0.05_tau10": 20,
+   "eref0.05_tau5": "floor",
+   "eref0.05_tau3": "floor",
+   "eref0.01_tau50": 3,
+   "eref0.01_tau20": 8,
+   "eref0.01_tau10": 14,
+   "eref0.01_tau5": 18,
+   "eref0.01_tau3": 21
+  }
+ },
+ "14": {
+  "N": 2744,
+  "n": 36862,
+  "blocks": 18431,
+  "gap": 123.8,
+  "s": 2422.5,
+  "mu": 0.0127,
+  "maxamp": 0.634,
+  "locality_violations": 0,
+  "b0": 188.8,
+  "m_tau": {
+   "eref0.05_tau50": 3,
+   "eref0.05_tau20": 11,
+   "eref0.05_tau10": 21,
+   "eref0.05_tau5": "floor",
+   "eref0.05_tau3": "floor",
+   "eref0.01_tau50": 3,
+   "eref0.01_tau20": 7,
+   "eref0.01_tau10": 13,
+   "eref0.01_tau5": 17,
+   "eref0.01_tau3": 20
+  }
+ },
+ "18": {
+  "N": 5832,
+  "n": 79504,
+  "blocks": 39752,
+  "gap": 150.6,
+  "s": 3217.2,
+  "mu": 0.0116,
+  "maxamp": 0.623,
+  "locality_violations": 0,
+  "b0": 170.7,
+  "m_tau": {
+   "eref0.05_tau50": 3,
+   "eref0.05_tau20": 13,
+   "eref0.05_tau10": 25,
+   "eref0.05_tau5": "floor",
+   "eref0.05_tau3": "floor",
+   "eref0.01_tau50": 3,
+   "eref0.01_tau20": 9,
+   "eref0.01_tau10": 16,
+   "eref0.01_tau5": 22,
+   "eref0.01_tau3": 25
+  }
+ },
+ "22": {
+  "N": 10648,
+  "n": 147096,
+  "blocks": 73548,
+  "gap": 86.9,
+  "s": 2766.3,
+  "mu": 0.0078,
+  "maxamp": 0.549,
+  "locality_violations": 0,
+  "b0": 195.7,
+  "m_tau": {
+   "eref0.05_tau50": 3,
+   "eref0.05_tau20": 14,
+   "eref0.05_tau10": 56,
+   "eref0.05_tau5": "floor",
+   "eref0.05_tau3": "floor",
+   "eref0.01_tau50": 3,
+   "eref0.01_tau20": 9,
+   "eref0.01_tau10": 16,
+   "eref0.01_tau5": 21,
+   "eref0.01_tau3": 24
+  }
+ }
+}

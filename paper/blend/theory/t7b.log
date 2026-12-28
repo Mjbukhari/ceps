@@ -1,0 +1,5 @@
+9 0 {'N': 729, 'pairs': 4634, 'defects': 3, 'monomers_stage1': 0, 'exclusion_pairs': 0, 'pairs_stage2': 20, 'b_history': [334.68, 34.13, 21.55, 15.09, 10.41, 6.8], 'theta': 961.3, 'true_lambda1': 961.4}
+11 0 {'N': 1331, 'pairs': 8665, 'defects': 6, 'monomers_stage1': 6, 'exclusion_pairs': 366, 'pairs_stage2': 390, 'b_history': [130.53, 52.83, 31.75, 21.12, 13.79, 10.53, 8.95], 'theta': 1323.8, 'true_lambda1': 1323.8}
+13 0 {'N': 2197, 'pairs': 14583, 'defects': 9, 'monomers_stage1': 5, 'exclusion_pairs': 13, 'pairs_stage2': 33, 'b_history': [250.44, 239.95, 55.9, 30.18, 14.81, 6.72], 'theta': 1291.8, 'true_lambda1': 1291.6}
+15 0 {'N': 3375, 'pairs': 22706, 'defects': 16, 'monomers_stage1': 0, 'exclusion_pairs': 0, 'pairs_stage2': 24, 'b_history': [274.13, 53.4, 38.66, 27.77, 20.13, 14.33, 9.21], 'theta': 552.3, 'true_lambda1': 552.1}
+17 0 {'N': 4913, 'pairs': 33345, 'defects': 10, 'monomers_stage1': 0, 'exclusion_pairs': 0, 'pairs_stage2': 20, 'b_history': [314.24, 48.19, 31.92, 21.37, 13.91, 8.66], 'theta': 937.4, 'true_lambda1': 937.3}
